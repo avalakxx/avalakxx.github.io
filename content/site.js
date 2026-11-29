@@ -770,7 +770,9 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
           { name: 'n8n', use: 'Content pipelines, publishing' },
           { name: 'Claude Code', use: 'Pipelines, scripts, design iterations' },
           { name: 'Codex', use: 'AI coding assistant' },
-          { name: 'OpenAI (small model)', use: 'Data-analysis agents, reports to Telegram' }
+          { name: 'OpenAI (small model)', use: 'Data-analysis agents, reports to Telegram' },
+          { name: 'Hermes Agent', use: 'AI agent framework' },
+          { name: 'Qwen', use: 'Open-weight LLM for agents' }
         ]
       },
       {

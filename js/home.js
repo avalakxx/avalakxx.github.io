@@ -252,9 +252,17 @@
     // tap / click: cycle the angles (user-initiated, so allowed with reduced motion)
     if (!pointerMode) {
       fig.classList.add('is-turnable');
-      fig.addEventListener('click', function () {
+      var turn = function () {
         st.tap = (st.tap + 1) % ANGLES.length;
         resolve();
+      };
+      // reachable from the keyboard too, not only by tap/click
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('aria-label', KT.t('portrait.turn'));
+      fig.addEventListener('click', turn);
+      fig.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); }
       });
     }
   }

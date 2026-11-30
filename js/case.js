@@ -185,9 +185,10 @@
 
   /* ======================================================== CASE HEADER */
   function pickUnderline(words, want) {
-    var plain = words.map(function (x) { return x.replace(/[^\w\d+%$–-]/g, ''); });
+    // \p{L}/\p{N} instead of \w: keep Cyrillic letters (Ukrainian titles)
+    var plain = words.map(function (x) { return x.replace(/[^\p{L}\p{N}+%$–-]/gu, ''); });
     if (has(want)) {
-      var k = plain.map(function (x) { return x.toLowerCase(); }).indexOf(String(want).toLowerCase().replace(/[^\w\d+%$–-]/g, ''));
+      var k = plain.map(function (x) { return x.toLowerCase(); }).indexOf(String(want).toLowerCase().replace(/[^\p{L}\p{N}+%$–-]/gu, ''));
       if (k > -1) return k;
     }
     for (var i = 0; i < words.length; i++) if (/\d/.test(words[i])) return i;
@@ -1069,6 +1070,13 @@
       setMeta('meta[name="description"]', desc);
       setMeta('meta[property="og:title"]', d.title);
       setMeta('meta[property="og:description"]', desc);
+      // per-case canonical / og:url (base comes from case.html, so the domain lives in one place)
+      var canon = d.querySelector('link[rel="canonical"]');
+      if (canon) {
+        var url = canon.getAttribute('href').split('?')[0] + '?id=' + encodeURIComponent(id);
+        canon.setAttribute('href', url);
+        setMeta('meta[property="og:url"]', url);
+      }
       root.setAttribute('aria-labelledby', 'case-title');
       safe('header', function () { root.appendChild(renderHeader(c, id, code)); });
       safe('blocks', function () { var b = renderBlocks(c, code); if (b) root.appendChild(b); });

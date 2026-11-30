@@ -115,7 +115,7 @@
       'slot': 'SLOT', 'slot.for': 'Placeholder for {type}', 'type.image': 'image', 'type.video': 'video', 'type.audio': 'audio',
       'play': 'Play', 'pause': 'Pause', 'sound': 'Sound', 'sound.off': 'Sound off', 'sound.on': 'Sound on', 'audio': 'audio',
       // home
-      'portfolio': 'PORTFOLIO', 'roll': 'ROLL', 'selected.work': 'Selected work', 'portrait': 'Portrait of {name}',
+      'portfolio': 'PORTFOLIO', 'roll': 'ROLL', 'selected.work': 'Selected work', 'portrait': 'Portrait of {name}', 'portrait.turn': 'Turn the portrait',
       'toy.mode': 'MODE', 'toy.modes': 'Render mode', 'toy.render': 'Portrait of {name}, {mode} render',
       'step': 'STEP', 'human': 'HUMAN', 'tools': 'Tools',
       'filter.label': 'Filter frames by kind', 'filter.all': 'all', 'filter.image': 'image', 'filter.video': 'video',
@@ -139,7 +139,7 @@
       'copy.email': 'Скопіювати адресу {email}',
       'slot': 'СЛОТ', 'slot.for': 'Тут буде {type}', 'type.image': 'зображення', 'type.video': 'відео', 'type.audio': 'аудіо',
       'play': 'Відтворити', 'pause': 'Пауза', 'sound': 'Звук', 'sound.off': 'Звук вимк.', 'sound.on': 'Звук увімк.', 'audio': 'аудіо',
-      'portfolio': 'ПОРТФОЛІО', 'roll': 'ПЛІВКА', 'selected.work': 'Обрані роботи', 'portrait': 'Портрет: {name}',
+      'portfolio': 'ПОРТФОЛІО', 'roll': 'ПЛІВКА', 'selected.work': 'Обрані роботи', 'portrait': 'Портрет: {name}', 'portrait.turn': 'Повернути портрет',
       'toy.mode': 'РЕЖИМ', 'toy.modes': 'Режим обробки', 'toy.render': 'Портрет: {name}, режим «{mode}»',
       'step': 'КРОК', 'human': 'ЛЮДИНА', 'tools': 'Інструменти',
       'filter.label': 'Фільтр кадрів за типом', 'filter.all': 'усі', 'filter.image': 'зображення', 'filter.video': 'відео',
@@ -776,7 +776,7 @@
       KT.langSwitch('nav__lang'),
       p.cv ? KT.h('a', { class: 'nav__cv', href: p.cv, download: '', 'aria-label': KT.t('cv.download'), html: KT.esc(KT.t('cv')) + ' ' + KT.icon('download') }) : null
     );
-    var menuBtn = KT.h('button', { class: 'nav__menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'site-menu', html: '<span class="nav__menu-txt">' + KT.esc(KT.t('menu')) + '</span>' + KT.icon('menu') });
+    var menuBtn = KT.h('button', { class: 'nav__menu-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'site-menu', 'aria-label': KT.t('menu'), html: '<span class="nav__menu-txt">' + KT.esc(KT.t('menu')) + '</span>' + KT.icon('menu') });
     meta.appendChild(menuBtn);
     header.append(brand, links, meta);
 

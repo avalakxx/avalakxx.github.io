@@ -779,7 +779,8 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
         name: 'Design',
         items: [
           { name: 'Figma', use: 'Layout, certificates, artwork' },
-          { name: 'Photoshop', use: 'Finishing AI images, print fixes' }
+          { name: 'Photoshop', use: 'Finishing AI images, print fixes' },
+          { name: 'After Effects', use: 'Motion graphics and animation' }
         ]
       }
     ]

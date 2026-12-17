@@ -119,6 +119,26 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
           line: 'One feed run ships 50–100 records in about 15 minutes.'
         },
         {
+          id: 'sabi', tab: 'SABI',
+          kind: 'SCRIPT OUTLINE → Higgsfield', // outline of the scene-by-scene script (spec ad, not commissioned)
+          brief: `Spec Reels teaser for SABI, the «Нічний сад» (Night Garden) set.
+Self-initiated, not commissioned. 9:16, under 30 s.
+
+Idea: the brand's own "from flower to candle".
+Look: the brand's own. Minimal, documentary, PP Neue Montreal.
+
+1. 0–3.6 s. Meadow at sunset.
+2. 3.6–8.2 s. A bee over a daisy.
+3. 8.2–13 s. A little house; a light comes on in the window.
+4. 13–21 s. The candle is already burning; the girl blows it out. One long shot.
+5. 21–28.7 s. End card: the set, the SABI logo.
+
+Every frame approved as a still before animating.
+Motion: Seedance 2.5, 480p tests first.`,
+          result: { type: 'video', src: 'assets/video/sabi/night-garden.mp4', poster: 'assets/img/cases/sabi/poster.webp', alt: 'The SABI Night Garden spec ad, 9:16, with music', ratio: '9/16' },
+          line: 'A spec ad, not commissioned: 5 scenes, about 125 Higgsfield credits, one day.'
+        },
+        {
           id: 'tilkytak', tab: 'TILKYTAK',
           kind: 'BRIEF → Claude Code',
           result: { type: 'image', src: 'assets/img/cases/tilkytak/certificate-front.webp', alt: 'The final gift certificate front: black and white record photo, ₴3000 in a gradient block, GIFT CARD in a stepped grid', ratio: '1748/1240' },
@@ -133,7 +153,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
     title: 'Selected work',
     intro: 'Work is sorted like a record. Side A is commercial: leads, listings, workflow. Side B is music and culture, from the indie label I co-run. Same method on both sides.',
     sides: [
-      { id: 'A', name: 'SIDE A', title: 'Commercial work', note: 'Work that had to earn its keep: leads and listings.', theme: 'paper', tracks: ['wpwp', 'vinyl'] },
+      { id: 'A', name: 'SIDE A', title: 'Commercial work', note: 'Work that had to earn its keep: leads and listings. Plus one spec ad I made on my own initiative.', theme: 'paper', tracks: ['wpwp', 'vinyl', 'sabi'] },
       { id: 'B', name: 'SIDE B', title: 'Music & culture', note: 'Records, covers and a meme page with 21M+ views. Taste is the whole brief.', theme: 'film', tracks: ['garbagefunk', 'tilkytak'] }
     ]
   },
@@ -327,6 +347,115 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
             { k: 'Client', v: 'Echo UA & Echo Hits, vinyl shops on Prom.ua' },
             { k: 'Period', v: 'Mar 2024 – present' },
             { k: 'Tools', v: 'Claude Code, Claude API, Python, n8n, Telegram bot, GitHub Pages' }
+          ]
+        }
+      ]
+    },
+
+    /* ---------------------------------------------------------------- A3
+       SABI — spec ad (self-initiated, NOT commissioned). Keep the spec label in client/clientNote/year. */
+    sabi: {
+      id: 'sabi', track: 'A3', side: 'A',
+      title: 'A 28-second candle ad, no shoot',
+      client: 'SABI candles (spec)', clientNote: 'Self-initiated spec ad, not commissioned by the brand',
+      oneLiner: 'A spec Reels teaser for the «Нічний сад» (Night Garden) candle set by the Ukrainian brand SABI, made on my own initiative: from a meadow at sunset to the candle in 28.7 seconds, for about 125 Higgsfield credits and one day of work.',
+      year: '2026 · SPEC',
+      role: 'Concept, script, art direction, generation, edit (solo)',
+      card: { role: 'Spec ad · AI video', team: 'solo', period: 'Nov 2026' },
+      tags: ['SPEC AD', 'AI VIDEO', 'REELS 9:16'],
+      tools: ['Higgsfield', 'Soul 2.0', 'Soul Cinema', 'Seedream 5.5', 'Seedance 2.5', 'Claude Code', 'Python', 'ffmpeg'],
+      result: { value: '~125', label: 'Higgsfield credits for the whole ad, made in one day' },
+      cover: { type: 'image', src: 'assets/img/cases/sabi/cover.webp', poster: '', alt: 'Three frames from the SABI spec ad on black: a bee over a daisy at sunset, a girl behind a burning lavender candle, the Night Garden end card', ratio: '16/10', slot: '', spec: '' },
+      blocks: [
+        {
+          type: 'text', label: 'THE BRIEF (SELF-SET)', heading: 'What could a candle brand post without a shoot?',
+          body: [
+            'SABI is a Ukrainian candle brand (@sabi_candles). Nobody asked me for this ad. I set the brief myself: take their «Нічний сад» (Night Garden) set and make a Reels teaser they could post as it is, with no location, no model and no crew.',
+            'First I studied their site and Instagram: minimal layouts, the product on clean backgrounds, documentary-style photos, PP Neue Montreal as the brand font. The ad had to look like SABI, not like a generic AI reel. On 27 November 2026 I sent the finished video to the brand in an Instagram DM. They did not reply, so this is a spec piece, not client work.'
+          ]
+        },
+        {
+          type: 'media', size: 'half',
+          media: { type: 'video', src: 'assets/video/sabi/night-garden.mp4', poster: 'assets/img/cases/sabi/poster.webp', alt: 'The SABI Night Garden spec ad, 9:16: meadow at sunset, a bee, a house with a light in the window, a girl blowing out the candle, the end card', ratio: '9/16', slot: '', spec: '' },
+          caption: 'The final cut: 9:16, 28.7 s, set to Xylem’s “Green-House”, the track SABI uses on its own product page. It starts muted; switch the sound on in the corner of the frame.'
+        },
+        {
+          type: 'text', label: 'THE IDEA', heading: 'From flower to candle.',
+          body: [
+            'SABI already tells this story itself: a candle starts in a field. I kept the brand’s idea and told it in five scenes with no voice-over, so the candle appears only after the viewer has walked to it.'
+          ]
+        },
+        {
+          type: 'pipeline', label: 'THE STORY',
+          steps: [
+            { name: 'MEADOW', tool: '0:00–0:03.6', desc: 'A meadow at sunset, wild flowers in the foreground.' },
+            { name: 'BEE', tool: '0:03.6–0:08.2', desc: 'A bee over a daisy: the link to the wax, without a line of copy.' },
+            { name: 'HOUSE', tool: '0:08.2–0:13', desc: 'A small white house in the field. A light comes on in the window.' },
+            { name: 'CANDLE', tool: '0:13–0:21', desc: 'Inside, the candle is already burning. The girl smiles at it, then blows it out. One continuous shot.' },
+            { name: 'END CARD', tool: '0:21–0:28.7', desc: 'The whole Night Garden set alight, the SABI logo and the name of the set.' }
+          ]
+        },
+        {
+          type: 'text', label: 'THE PROCESS', heading: 'Script first, stills second, motion last.',
+          body: [
+            'I wrote the script scene by scene and approved every frame as a still before anything moved. Motion came from Seedance 2.5, tested at 480p first, because tests are cheap there: four scenes and the end card.',
+            'I had budgeted 300 Higgsfield credits and used about 125, in one day. A live-action version of the same story would need a location, a model, a crew and days of logistics.'
+          ]
+        },
+        {
+          type: 'takes', label: 'APPROVED STILLS', itemLabel: 'Still',
+          note: 'The approved stills, in story order. The girl comes from Higgsfield Soul 2.0; the field, the house and the room from Soul Cinema; the key frames from Seedream 5.5, and the one with the candle carries the real product.',
+          items: [
+            { type: 'image', src: 'assets/img/cases/sabi/stills/01-girl.webp', poster: '', alt: 'The girl, generated in Higgsfield Soul 2.0 (crop of the character sheet)', ratio: '9/16', slot: '', spec: '' },
+            { type: 'image', src: 'assets/img/cases/sabi/stills/02-field.webp', poster: '', alt: 'The meadow at sunset, Soul Cinema', ratio: '9/16', slot: '', spec: '' },
+            { type: 'image', src: 'assets/img/cases/sabi/stills/03-key2.webp', poster: '', alt: 'Key frame: a daisy in the meadow at sunset, Seedream 5.5', ratio: '9/16', slot: '', spec: '' },
+            { type: 'image', src: 'assets/img/cases/sabi/stills/04-house.webp', poster: '', alt: 'The white house in the field, Soul Cinema', ratio: '9/16', slot: '', spec: '' },
+            { type: 'image', src: 'assets/img/cases/sabi/stills/05-room.webp', poster: '', alt: 'The room inside the house, Soul Cinema', ratio: '9/16', slot: '', spec: '' },
+            { type: 'image', src: 'assets/img/cases/sabi/stills/06-key4e.webp', poster: '', alt: 'Key frame: the girl behind the burning SABI lavender candle, Seedream 5.5', ratio: '9/16', slot: '', spec: '' }
+          ]
+        },
+        {
+          type: 'gallery', label: 'THE PRODUCT', columns: 3,
+          caption: 'AI smooths products out. To keep this exact candle, I cut it out of the brand’s own photo and gave it to Seedream 5.5 as a second reference with a narrow instruction: change only the candle. Then I checked the result close up. Left to right: the brand’s photo of the set, the cut-out, the candle in the key frame.',
+          items: [
+            { type: 'image', src: 'assets/img/cases/sabi/product-photo.webp', poster: '', alt: 'SABI’s own product photo of the Night Garden set: tall dripped candles in purple, green and blue', ratio: '900/1176', caption: 'Brand photo', slot: '', spec: '' },
+            { type: 'image', src: 'assets/img/cases/sabi/product-cutout.webp', poster: '', alt: 'The lavender candle cut out of the brand photo', ratio: '900/1176', caption: 'Cut-out', slot: '', spec: '' },
+            { type: 'image', src: 'assets/img/cases/sabi/product-keyframe.webp', poster: '', alt: 'Close-up of the key frame: the lavender candle burning in front of the girl', ratio: '900/1176', caption: 'Key frame, close up', slot: '', spec: '' }
+          ]
+        },
+        {
+          type: 'beforeAfter', label: '480P TAKE / FINAL',
+          before: {
+            title: '480p test take',
+            points: ['Seedance 2.5 at 480p: a cheap check of the motion before paying for quality', 'The candle scene generated as one long shot, with a timecode for each action in the prompt'],
+            media: { type: 'video', src: 'assets/video/sabi/candle-480p-take.mp4', poster: 'assets/img/cases/sabi/candle-480p-poster.webp', alt: 'The 480p Seedance take of the candle scene', ratio: '9/16', slot: '', spec: '', silent: true }
+          },
+          after: {
+            title: 'Final',
+            points: ['Assembled clean, then upscaled to 1080p (Higgsfield / Bytedance video upscale)', 'Film grain last, from my own Python script (amount 0.05), over everything, type included', '1080×1920, 30 fps'],
+            media: { type: 'video', src: 'assets/video/sabi/candle-final.mp4', poster: 'assets/img/cases/sabi/candle-final-poster.webp', alt: 'The same candle scene in the final cut, upscaled and with grain', ratio: '9/16', slot: '', spec: '', silent: true }
+          }
+        },
+        {
+          type: 'text', label: 'WHAT I LEARNED', heading: 'Three rules I’m keeping.',
+          body: [
+            'A reference image overrides the prompt in Soul Cinema. With a reference attached, it copied the picture and ignored what I wrote, so the field, the house and the room were generated from text alone.',
+            'The product needs the real product as a reference. A description gets you “a purple candle”, not this candle. The cut-out from the brand’s photo plus “change only the candle” kept its shape and drips, and I still checked every key frame close up, because AI smooths products out.',
+            'Continuous action is one shot. The girl smiling at the flame and then blowing it out had to read as one moment, so I generated it as a single long take with timecodes in the prompt instead of stitching short clips.'
+          ]
+        },
+        { type: 'metrics', label: 'IN NUMBERS', items: [{ value: '28.7 s', label: 'Reels teaser, 9:16' }, { value: '5', label: 'scenes, from the meadow to the end card' }, { value: '~125', label: 'Higgsfield credits of the 300 budgeted' }, { value: '1', label: 'day, from script to final cut' }] },
+        {
+          type: 'credits',
+          items: [
+            { k: 'Role', v: 'Concept, script, art direction, generation, edit, finishing. Solo' },
+            { k: 'Type', v: 'Spec ad (self-initiated, not commissioned). Sent to the brand by Instagram DM; no reply' },
+            { k: 'Brand', v: 'SABI, Ukrainian candle brand (@sabi_candles). No affiliation' },
+            { k: 'Date', v: 'Nov 2026' },
+            { k: 'Format', v: '9:16 Reels teaser, 28.7 s, 1080×1920, 30 fps' },
+            { k: 'Tools', v: 'Higgsfield (Soul 2.0, Soul Cinema, Seedream 5.5, Seedance 2.5), Claude Code, Python (grain), ffmpeg' },
+            { k: 'Music', v: 'Xylem — Green-House' },
+            { k: 'Budget', v: '~125 Higgsfield credits' }
           ]
         }
       ]

@@ -335,10 +335,10 @@
 
   // On-frame video controls: play/pause + sound toggle (muted by default).
   // Clicking the video toggles play/pause. Only one video has sound at a time.
-  function videoUI(v, box, st) {
+  function videoUI(v, box, st, silent) {
     var pb = KT.h('button', { class: 'vctl__btn vctl__play', type: 'button' });
     var sb = KT.h('button', { class: 'vctl__btn vctl__snd', type: 'button', 'aria-pressed': 'false', 'aria-label': KT.t('sound') });
-    var bar = KT.h('div', { class: 'vctl' }, pb, sb);
+    var bar = silent ? KT.h('div', { class: 'vctl' }, pb) : KT.h('div', { class: 'vctl' }, pb, sb);
     var sync = function () {
       var playing = !v.paused;
       pb.innerHTML = KT.icon(playing ? 'pause' : 'play');
@@ -366,10 +366,10 @@
     box.appendChild(bar);
   }
 
-  function wireVideo(v, host, mode, box, controls) {
+  function wireVideo(v, host, mode, box, controls, silent) {
     if (mode === 'none') return;
     var st = { manual: false };
-    if (controls !== false && box) videoUI(v, box, st);
+    if (controls !== false && box) videoUI(v, box, st, silent);
     var play = function () {
       if (st.manual) return;
       if (v.preload !== 'auto') v.preload = 'auto';
@@ -432,7 +432,7 @@
       el.muted = true;
       el.appendChild(KT.h('source', { src: m.src, type: /\.webm$/i.test(m.src) ? 'video/webm' : 'video/mp4' }));
       box.appendChild(el);
-      wireVideo(el, o.hoverHost || fig, o.play || 'hover', box, o.controls);
+      wireVideo(el, o.hoverHost || fig, o.play || 'hover', box, o.controls, m.silent);
       fig.dataset.kind = 'video';
     } else if (m.type === 'audio') {
       box.appendChild(audioPlayer(m, o));

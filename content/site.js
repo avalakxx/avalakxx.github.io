@@ -136,7 +136,7 @@ Look: the brand's own. Minimal, documentary, PP Neue Montreal.
 Every frame approved as a still before animating.
 Motion: Seedance 2.5, 480p tests first.`,
           result: { type: 'video', src: 'assets/video/sabi/night-garden.mp4', poster: 'assets/img/cases/sabi/poster.webp', alt: 'The SABI Night Garden spec ad, 9:16, with music', ratio: '9/16' },
-          line: 'A spec ad, not commissioned: 5 scenes, about 125 Higgsfield credits, one day.'
+          line: 'A spec ad, not commissioned: every take at 480p, one upscale at the end, about 125 Higgsfield credits in total.'
         },
         {
           id: 'tilkytak', tab: 'TILKYTAK',
@@ -358,13 +358,13 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
       id: 'sabi', track: 'A1', side: 'A',
       title: 'A 28-second candle ad, no shoot',
       client: 'SABI candles (spec)', clientNote: 'Self-initiated spec ad, not commissioned by the brand',
-      oneLiner: 'A spec Reels teaser for the «Нічний сад» (Night Garden) candle set by the Ukrainian brand SABI, made on my own initiative: from a meadow at sunset to the candle in 28.7 seconds, for about 125 Higgsfield credits and one day of work.',
+      oneLiner: 'A spec Reels teaser for the «Нічний сад» (Night Garden) candle set by the Ukrainian brand SABI, made on my own initiative: from a meadow at sunset to the candle in 28.7 seconds, for about 125 Higgsfield credits and one day of work. Every take was made at 480p and only the final cut was upscaled, which made the video about five times cheaper.',
       year: '2026 · SPEC',
       role: 'Concept, script, art direction, generation, edit (solo)',
       card: { role: 'Spec ad · AI video', team: 'solo', period: 'Nov 2026' },
       tags: ['SPEC AD', 'AI VIDEO', 'REELS 9:16'],
       tools: ['Higgsfield', 'Soul 2.0', 'Soul Cinema', 'Seedream 5.5', 'Seedance 2.5', 'Claude Code', 'Python', 'ffmpeg'],
-      result: { value: '~125', label: 'Higgsfield credits for the whole ad, made in one day' },
+      result: { value: '5×', label: 'cheaper video: every take at 480p, one upscale at the end. ~125 credits in total' },
       cover: { type: 'image', src: 'assets/img/cases/sabi/cover.webp', poster: '', alt: 'Three frames from the SABI spec ad on black: a bee over a daisy at sunset, a girl behind a burning lavender candle, the Night Garden end card', ratio: '16/10', slot: '', spec: '' },
       blocks: [
         {
@@ -399,7 +399,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
           type: 'text', label: 'THE PROCESS', heading: 'Script first, stills second, motion last.',
           body: [
             'I wrote the script scene by scene and approved every frame as a still before anything moved. Motion came from Seedance 2.5, tested at 480p first, because tests are cheap there: four scenes and the end card.',
-            'I had budgeted 300 Higgsfield credits and used about 125, in one day. A live-action version of the same story would need a location, a model, a crew and days of logistics.'
+            'The biggest saving was the resolution. In Seedance 2.5 a second of 480p costs 3 credits and a second of 1080p costs 16. I made every take at 480p, rejected ones included, and upscaled only the approved 28.7-second cut to 1080p, for 5.74 credits. The final video came to about 92 credits instead of about 459 straight in 1080p: roughly 365 credits saved on the final cut alone, and every rejected take was five times cheaper too.', 'I had budgeted 300 Higgsfield credits and used about 125, in one day. A live-action version of the same story would need a location, a model, a crew and days of logistics.'
           ]
         },
         {
@@ -444,7 +444,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
             'Continuous action is one shot. The girl smiling at the flame and then blowing it out had to read as one moment, so I generated it as a single long take with timecodes in the prompt instead of stitching short clips.'
           ]
         },
-        { type: 'metrics', label: 'IN NUMBERS', items: [{ value: '28.7 s', label: 'Reels teaser, 9:16' }, { value: '5', label: 'scenes, from the meadow to the end card' }, { value: '~125', label: 'Higgsfield credits of the 300 budgeted' }, { value: '1', label: 'day, from script to final cut' }] },
+        { type: 'metrics', label: 'IN NUMBERS', items: [{ value: '28.7 s', label: 'Reels teaser, 9:16' }, { value: '5×', label: 'cheaper video: takes at 480p, one upscale at the end' }, { value: '~125', label: 'Higgsfield credits of the 300 budgeted' }, { value: '1', label: 'day, from script to final cut' }] },
         {
           type: 'credits',
           items: [
@@ -455,7 +455,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
             { k: 'Format', v: '9:16 Reels teaser, 28.7 s, 1080×1920, 30 fps' },
             { k: 'Tools', v: 'Higgsfield (Soul 2.0, Soul Cinema, Seedream 5.5, Seedance 2.5), Claude Code, Python (grain), ffmpeg' },
             { k: 'Music', v: 'Xylem — Green-House' },
-            { k: 'Budget', v: '~125 Higgsfield credits' }
+            { k: 'Budget', v: '~125 Higgsfield credits (takes at 480p, one upscale to 1080p)' }
           ]
         }
       ]

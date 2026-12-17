@@ -153,7 +153,7 @@ Motion: Seedance 2.5, 480p tests first.`,
     title: 'Selected work',
     intro: 'Work is sorted like a record. Side A is commercial: leads, listings, workflow. Side B is music and culture, from the indie label I co-run. Same method on both sides.',
     sides: [
-      { id: 'A', name: 'SIDE A', title: 'Commercial work', note: 'Work that had to earn its keep: leads and listings. Plus one spec ad I made on my own initiative.', theme: 'paper', tracks: ['wpwp', 'vinyl', 'sabi'] },
+      { id: 'A', name: 'SIDE A', title: 'Commercial work', note: 'An AI ad I made on my own initiative, then work that had to earn its keep: leads and listings.', theme: 'paper', tracks: ['sabi', 'wpwp', 'vinyl'] },
       { id: 'B', name: 'SIDE B', title: 'Music & culture', note: 'Records, covers and a meme page with 21M+ views. Taste is the whole brief.', theme: 'film', tracks: ['garbagefunk', 'tilkytak'] }
     ]
   },
@@ -162,7 +162,7 @@ Motion: Seedance 2.5, 480p tests first.`,
 
     /* ---------------------------------------------------------------- A1 */
     wpwp: {
-      id: 'wpwp', track: 'A1', side: 'A',
+      id: 'wpwp', track: 'A2', side: 'A',
       title: 'Leads on an AI-first content stack',
       client: 'wpwp.bz', clientNote: 'WordPress & WooCommerce development agency',
       oneLiner: 'An ad campaign of three fixed-price offer Reels that brought a web agency 40+ qualified B2B leads from small and medium businesses in about three weeks.',
@@ -247,7 +247,7 @@ Motion: Seedance 2.5, 480p tests first.`,
 
     /* ---------------------------------------------------------------- A2 */
     vinyl: {
-      id: 'vinyl', track: 'A2', side: 'A',
+      id: 'vinyl', track: 'A3', side: 'A',
       title: '2,000 listings, zero copy-paste',
       client: 'Echo UA & Echo Hits', clientNote: 'Vinyl shops on the Prom.ua marketplace',
       oneLiner: 'The shops’ first content system: from a photo of the record to a live Prom.ua card, for 2,000+ products.',
@@ -355,7 +355,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
     /* ---------------------------------------------------------------- A3
        SABI — spec ad (self-initiated, NOT commissioned). Keep the spec label in client/clientNote/year. */
     sabi: {
-      id: 'sabi', track: 'A3', side: 'A',
+      id: 'sabi', track: 'A1', side: 'A',
       title: 'A 28-second candle ad, no shoot',
       client: 'SABI candles (spec)', clientNote: 'Self-initiated spec ad, not commissioned by the brand',
       oneLiner: 'A spec Reels teaser for the «Нічний сад» (Night Garden) candle set by the Ukrainian brand SABI, made on my own initiative: from a meadow at sunset to the candle in 28.7 seconds, for about 125 Higgsfield credits and one day of work.',
@@ -464,7 +464,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
     /* ------------------------------------------------ A3 (снят с сайта: hidden) */
     autoedit: {
       hidden: true,
-      id: 'autoedit', track: 'A3', side: 'A',
+      id: 'autoedit', track: 'A4', side: 'A',
       title: 'The edit that edits itself',
       client: 'Own workflow', clientNote: 'A lab case: video editing run through Claude Code',
       oneLiner: 'My video editing is automated with Claude Code: I write the brief, the machine assembles the cut, I review it.',

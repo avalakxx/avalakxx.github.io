@@ -901,7 +901,8 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
           { name: 'Codex', use: 'AI coding assistant' },
           { name: 'OpenAI (small model)', use: 'Data-analysis agents, reports to Telegram' },
           { name: 'Hermes Agent', use: 'AI agent framework' },
-          { name: 'Qwen', use: 'Open-weight LLM for agents' }
+          { name: 'Qwen', use: 'Open-weight LLM for agents' },
+          { name: 'Google Antigravity', use: 'Agentic coding for front-end and UI' }
         ]
       },
       {

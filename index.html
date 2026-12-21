@@ -18,10 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Reenie+Beanie&family=Caveat:wght@500;600&display=swap">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/InterTight-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="preload" as="image" href="assets/img/portrait.webp">
 
   <link rel="stylesheet" href="css/tokens.css">
@@ -50,10 +48,20 @@
 
   <div id="site-footer"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="content/site.js" defer></script>
-  <script src="content/site.uk.js" defer></script>
+  <!-- the Ukrainian overlay is fetched only when it is needed (same language rule as content/i18n.js) -->
+  <script>
+    (function () {
+      var m = /[?&]lang=([a-z]{2})(?:&|$)/i.exec(location.search), l = m && m[1].toLowerCase();
+      if (l === 'ua') l = 'uk';
+      if (l !== 'uk' && l !== 'en') { try { l = localStorage.getItem('kt-lang'); } catch (e) { l = null; } }
+      if (l === 'ua') l = 'uk';
+      if (l !== 'uk' && l !== 'en') l = /^uk/i.test(navigator.language || '') ? 'uk' : 'en';
+      if (l === 'uk') document.write('<script src="content/site.uk.js" defer><\/script>');
+    })();
+  </script>
   <script src="content/i18n.js" defer></script>
   <script src="js/core.js" defer></script>
   <script src="js/home.js" defer></script>

@@ -385,7 +385,9 @@
       host.addEventListener('focusin', play);
       host.addEventListener('focusout', leave);
     } else {
-      KT.inView(v, function (on) { on ? play() : pause(); }, { once: false, threshold: .5 });
+      // autoplay waits for the page itself: videos never compete with fonts, text and the portrait
+      var arm = function () { KT.inView(v, function (on) { on ? play() : pause(); }, { once: false, threshold: .5 }); };
+      if (d.readyState === 'complete') arm(); else w.addEventListener('load', arm, { once: true });
     }
   }
 

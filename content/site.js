@@ -60,7 +60,12 @@ window.SITE = {
       { angle: 'profile', caption: 'KT_PORTRAIT_018.RAW — TAKE 18 OF 36', flippedCaption: 'KT_PORTRAIT_018.FLIP — TAKE 18 OF 36' },
       { angle: 'back', caption: 'KT_PORTRAIT_019.RAW — TAKE 19 OF 36' }
     ],
-    pencilNote: 'select'
+    pencilNote: 'select',
+    // The work, on the first screen: a muted loop next to the portrait, linked to its case.
+    film: {
+      id: 'sabi', edge: 'NOW SHOWING', label: 'SABI — SPEC AD, AI VIDEO', cta: 'See the case',
+      media: { type: 'video', src: 'assets/video/sabi/loop.mp4', poster: 'assets/img/cases/sabi/loop-poster.webp', alt: 'Silent loop from the SABI spec ad: a meadow at sunset, a bee on a daisy, a house with a lit window, a girl at a candle', ratio: '3/4', silent: true }
+    }
   },
 
   stats: [
@@ -88,6 +93,26 @@ window.SITE = {
       resultLabel: 'RESULT',
       link: 'See the case →',
       items: [
+        {
+          id: 'sabi', tab: 'SABI',
+          kind: 'SCRIPT OUTLINE → Higgsfield', // outline of the scene-by-scene script (spec ad, not commissioned)
+          brief: `Spec Reels teaser for SABI, the «Нічний сад» (Night Garden) set.
+Self-initiated, not commissioned. 9:16, under 30 s.
+
+Idea: the brand's own "from flower to candle".
+Look: the brand's own. Minimal, documentary, PP Neue Montreal.
+
+1. 0–3.6 s. Meadow at sunset.
+2. 3.6–8.2 s. A bee over a daisy.
+3. 8.2–13 s. A little house; a light comes on in the window.
+4. 13–21 s. The candle is already burning; the girl blows it out. One long shot.
+5. 21–28.7 s. End card: the set, the SABI logo.
+
+Every frame approved as a still before animating.
+Motion: Seedance 2.5, 480p tests first.`,
+          result: { type: 'video', src: 'assets/video/sabi/night-garden.mp4', poster: 'assets/img/cases/sabi/poster.webp', alt: 'The SABI Night Garden spec ad, 9:16, with music', ratio: '9/16' },
+          line: 'A spec ad, not commissioned: every take at 480p, one upscale at the end, about 125 Higgsfield credits in total.'
+        },
         {
           id: 'wpwp', tab: 'wpwp',
           kind: 'SCRIPT → ElevenLabs', // no written campaign brief exists: this is the voice-over script
@@ -117,26 +142,6 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
 }`,
           result: { type: 'image', src: 'assets/img/cases/vinyl/card-after.webp', alt: 'The shipped Prom.ua card for Coil – Swanyard (2CD, Reissue): full title, eight fields, three-paragraph description and tracklist', ratio: '900/1078' },
           line: 'One feed run ships 50–100 records in about 15 minutes.'
-        },
-        {
-          id: 'sabi', tab: 'SABI',
-          kind: 'SCRIPT OUTLINE → Higgsfield', // outline of the scene-by-scene script (spec ad, not commissioned)
-          brief: `Spec Reels teaser for SABI, the «Нічний сад» (Night Garden) set.
-Self-initiated, not commissioned. 9:16, under 30 s.
-
-Idea: the brand's own "from flower to candle".
-Look: the brand's own. Minimal, documentary, PP Neue Montreal.
-
-1. 0–3.6 s. Meadow at sunset.
-2. 3.6–8.2 s. A bee over a daisy.
-3. 8.2–13 s. A little house; a light comes on in the window.
-4. 13–21 s. The candle is already burning; the girl blows it out. One long shot.
-5. 21–28.7 s. End card: the set, the SABI logo.
-
-Every frame approved as a still before animating.
-Motion: Seedance 2.5, 480p tests first.`,
-          result: { type: 'video', src: 'assets/video/sabi/night-garden.mp4', poster: 'assets/img/cases/sabi/poster.webp', alt: 'The SABI Night Garden spec ad, 9:16, with music', ratio: '9/16' },
-          line: 'A spec ad, not commissioned: every take at 480p, one upscale at the end, about 125 Higgsfield credits in total.'
         },
         {
           id: 'tilkytak', tab: 'TILKYTAK',
@@ -358,13 +363,18 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
       id: 'sabi', track: 'A1', side: 'A',
       title: 'A 28-second candle ad, no shoot',
       client: 'SABI candles (spec)', clientNote: 'Self-initiated spec ad, not commissioned by the brand',
-      oneLiner: 'A spec Reels teaser for the «Нічний сад» (Night Garden) candle set by the Ukrainian brand SABI, made on my own initiative: from a meadow at sunset to the candle in 28.7 seconds, for about 125 Higgsfield credits and one day of work. Every take was made at 480p and only the final cut was upscaled, which made the video about five times cheaper.',
+      oneLiner: 'From a meadow at sunset to a burning candle in 28.7 seconds. One person, one day, about 125 Higgsfield credits.',
+      // The case opens with the film itself instead of the static cover (cover stays for the home card).
+      film: {
+        media: { type: 'video', src: 'assets/video/sabi/night-garden.mp4', poster: 'assets/img/cases/sabi/poster.webp', alt: 'The SABI Night Garden spec ad, 9:16: meadow at sunset, a bee, a house with a light in the window, a girl blowing out the candle, the end card', ratio: '9/16' },
+        caption: 'The final cut, 28.7 s. Music: Xylem, “Green-House”, the track SABI uses on its own product page. Switch the sound on in the corner.'
+      },
       year: '2026 · SPEC',
       role: 'Concept, script, art direction, generation, edit (solo)',
       card: { role: 'Spec ad · AI video', team: 'solo', period: 'Nov 2026' },
       tags: ['SPEC AD', 'AI VIDEO', 'REELS 9:16'],
       tools: ['Higgsfield', 'Soul 2.0', 'Soul Cinema', 'Seedream 5.5', 'Seedance 2.5', 'Claude Code', 'Python', 'ffmpeg'],
-      result: { value: '5×', label: 'cheaper video: every take at 480p, one upscale at the end. ~125 credits in total' },
+      result: { value: '5×', label: 'cheaper video: takes at 480p, one upscale at the end' },
       cover: { type: 'image', src: 'assets/img/cases/sabi/cover.webp', poster: '', alt: 'Three frames from the SABI spec ad on black: a bee over a daisy at sunset, a girl behind a burning lavender candle, the Night Garden end card', ratio: '16/10', slot: '', spec: '' },
       blocks: [
         {
@@ -373,11 +383,6 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
             'SABI is a Ukrainian candle brand (@sabi_candles). Nobody asked me for this ad. I set the brief myself: take their «Нічний сад» (Night Garden) set and make a Reels teaser they could post as it is, with no location, no model and no crew.',
             'First I studied their site and Instagram: minimal layouts, the product on clean backgrounds, documentary-style photos, PP Neue Montreal as the brand font. The ad had to look like SABI, not like a generic AI reel. On 27 November 2026 I sent the finished video to the brand in an Instagram DM. They did not reply, so this is a spec piece, not client work.'
           ]
-        },
-        {
-          type: 'media', size: 'half',
-          media: { type: 'video', src: 'assets/video/sabi/night-garden.mp4', poster: 'assets/img/cases/sabi/poster.webp', alt: 'The SABI Night Garden spec ad, 9:16: meadow at sunset, a bee, a house with a light in the window, a girl blowing out the candle, the end card', ratio: '9/16', slot: '', spec: '' },
-          caption: 'The final cut: 9:16, 28.7 s, set to Xylem’s “Green-House”, the track SABI uses on its own product page. It starts muted; switch the sound on in the corner of the frame.'
         },
         {
           type: 'text', label: 'THE IDEA', heading: 'From flower to candle.',
@@ -424,7 +429,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
           ]
         },
         {
-          type: 'beforeAfter', label: '480P TAKE / FINAL',
+          type: 'beforeAfter', label: '480P TAKE / FINAL', neutral: true, // both are keepers: no strike-through, no greyscale
           before: {
             title: '480p test take',
             points: ['Seedance 2.5 at 480p: a cheap check of the motion before paying for quality', 'The candle scene generated as one long shot, with a timecode for each action in the prompt'],
@@ -530,7 +535,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
 
     /* ---------------------------------------------------------------- B1 */
     garbagefunk: {
-      id: 'garbagefunk', track: 'B1', side: 'B',
+      id: 'garbagefunk', track: 'B1', side: 'B', coverOnHomeOnly: true, // the case shows the same six covers in its gallery
       title: '10+ albums and one Reel that hit 16M',
       client: 'GARBAGEFUNK', clientNote: 'Indie music project and label, co-founded in 2022',
       oneLiner: 'Co-founder of an indie label: 10+ albums by different artists, the visual identity, Reels for the label’s meme page with 21M+ views across the top three, and 5,000+ new Spotify listeners (per Spotify for Artists) won with zero ad budget.',
@@ -540,7 +545,7 @@ Reply STRICTLY in JSON (no text outside the JSON, no \`\`\`), with the keys:
       tags: ['MUSIC', 'LABEL', 'MEME MARKETING', 'VISUAL IDENTITY'],
       tools: ['AI image generation', 'Figma'],
       result: { value: '16M', label: 'views on one Reel' },
-      cover: { type: 'image', src: 'assets/img/cases/garbagefunk/cover.webp', poster: '', alt: 'Four GARBAGEFUNK release covers in a row on black', ratio: '16/10', slot: 'Case cover: a collage of GARBAGEFUNK album covers on a dark background, or the label logo in use', spec: 'JPG/WebP 2400×1500, ≤400 KB' },
+      cover: { type: 'image', src: 'assets/img/cases/garbagefunk/cover.webp', poster: '', alt: 'Five GARBAGEFUNK release covers and the label wordmark in a 3 by 2 grid on black', ratio: '16/10', slot: 'Case cover: a collage of GARBAGEFUNK album covers on a dark background, or the label logo in use', spec: 'JPG/WebP 2400×1500, ≤400 KB' },
       blocks: [
         {
           type: 'text', label: 'THE BRIEF', heading: 'A label is a sound and a look. I made both.',

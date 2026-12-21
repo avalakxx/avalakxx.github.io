@@ -45,7 +45,7 @@
 
   /* ---- space ---- */
   --gutter: clamp(16px, 2.5vw, 40px);
-  --section-pad: clamp(96px, 14vw, 220px);
+  --section-pad: clamp(64px, 7.4vw, 124px);
   --col-gap: clamp(12px, 1.6vw, 24px);
   --cols: 12;
   --nav-h: 64px;

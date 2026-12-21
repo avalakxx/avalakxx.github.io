@@ -293,13 +293,22 @@
       h('span', { class: 'label label--fg ch__where', text: (sn ? sn + ' — ' : '') + T('track') + ' ' + code }),
       h('span', { class: 'label ch__year', html: fmt(c.year || '') })
     ));
-    head.appendChild(buildTitle(c, code));
+    var title = buildTitle(c, code);
+    if (!(c.film && c.film.media)) head.appendChild(title);
 
     var intro = h('div', { class: 'ch__intro' });
     if (has(c.oneLiner)) intro.appendChild(h('p', { class: 't-lead ch__lead', html: fmt(c.oneLiner), 'data-reveal': 'up', 'data-reveal-delay': 250 }));
     var spec = renderSpec(c);
     if (spec) intro.appendChild(spec);
     var result = safe('result', function () { return renderResult(c, code); });
+    // Film cases: the video itself takes the right column, the result moves under the lead.
+    var film = c.film && c.film.media ? safe('film', function () { return renderFilm(c, code); }) : null;
+    if (film) {
+      if (result) intro.insertBefore(result, spec || null);
+      head.appendChild(h('div', { class: 'ch__grid has-film' }, title, film, intro));
+      return head;
+    }
+    if (!title.parentNode) head.appendChild(title);
     head.appendChild(h('div', { class: 'ch__grid' + (result ? '' : ' is-solo') }, intro, result || null));
 
     var cover = safe('cover', function () { return renderCover(c, code); });
@@ -379,9 +388,18 @@
         has(R.label) ? h('p', { class: 'cs-result__label', html: fmt(R.label) }) : null));
   }
 
+  function renderFilm(c, code) {
+    return h('div', { class: 'ch__film', 'data-reveal': 'up', 'data-reveal-delay': 200 },
+      h('div', { class: 'ch__edge', 'aria-hidden': 'true' },
+        h('span', { html: esc(code) + ' ' + KT.icon('tri') }),
+        h('span', { text: String(c.film.media.ratio || '9/16').replace('/', ':') })),
+      KT.media(normMedia(c.film.media), { id: code + '-FILM', eager: true, play: 'auto' }),
+      has(c.film.caption) ? h('p', { class: 'ch__film-cap', html: fmt(c.film.caption) }) : null);
+  }
+
   var coverFig = null;
   function renderCover(c, code) {
-    if (!c.cover) return null;
+    if (!c.cover || c.coverOnHomeOnly) return null;
     var m = normMedia(c.cover);
     var fig = KT.media(m, { id: code + '-COVER', eager: true, className: 'ch__cover', play: 'auto' });
     coverFig = fig;
@@ -570,7 +588,7 @@
         note.style.marginLeft = clamp(x, 0, Math.max(0, grid.clientWidth - note.offsetWidth)).toFixed(0) + 'px';
       });
     }
-    var wrap = h('div', { class: 'cs-takes-wrap' }, grid, note);
+    var wrap = h('div', { class: 'cs-takes-wrap' + (n === 6 && sel < 0 ? ' is-six' : '') }, grid, note);
     var judge = function () {
       wrap.classList.add('is-judged');
       if (marks[0]) marks[0].draw(150);
@@ -701,7 +719,7 @@
       var t = null;
       if (has(x.title)) {
         t = h('span', { class: 'cs-ba__t has-pencil', html: fmt(x.title) });
-        t.appendChild(before
+        if (!b.neutral) t.appendChild(before
           ? KT.pencil('underline', { variant: 1, className: 'cs-ba__strike', delay: 250 })
           : KT.pencil('tick', { className: 'cs-ba__tick', delay: 650 }));
       }
@@ -717,7 +735,7 @@
         media,
         pts.length ? h('ul', { class: 'cs-points' }, pts.map(function (p) { return h('li', { html: fmt(p) }); })) : null);
     }
-    var cols = h('div', { class: 'cs-ba' }, col(B, 'before'), col(A, 'after'));
+    var cols = h('div', { class: 'cs-ba' + (b.neutral ? ' is-neutral' : '') }, col(B, 'before'), col(A, 'after'));
     if (!slider) return { body: cols };
     return { body: h('div', { class: 'cs-ba-wrap' }, h('div', { 'data-reveal': 'up' }, compare(B, A), capEl(nextFrame(), T('cmpHint'))), cols) };
   }
